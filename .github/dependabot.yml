@@ -1,31 +1,20 @@
 version: 2
 updates:
   - package-ecosystem: gomod
-    directory: /
+    directories:
+      - /
+      - /redisstore
+      - /postgresstore
     schedule:
       interval: weekly
       day: sunday
     cooldown:
       default-days: 21
     open-pull-requests-limit: 25
-
-  - package-ecosystem: gomod
-    directory: /redisstore
-    schedule:
-      interval: weekly
-      day: sunday
-    cooldown:
-      default-days: 21
-    open-pull-requests-limit: 25
-
-  - package-ecosystem: gomod
-    directory: /postgresstore
-    schedule:
-      interval: weekly
-      day: sunday
-    cooldown:
-      default-days: 21
-    open-pull-requests-limit: 25
+    groups:
+      gomod:
+        patterns:
+          - "*"
 
   - package-ecosystem: github-actions
     directory: /
@@ -35,3 +24,7 @@ updates:
     cooldown:
       default-days: 21
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
