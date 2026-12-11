@@ -10,6 +10,9 @@ updates:
       day: sunday
     cooldown:
       default-days: 21
+    labels:
+      - dependabot
+      - ecosystem:gomod
     open-pull-requests-limit: 25
     groups:
       gomod:
@@ -23,6 +26,9 @@ updates:
       day: sunday
     cooldown:
       default-days: 21
+    labels:
+      - dependabot
+      - ecosystem:github-actions
     open-pull-requests-limit: 5
     groups:
       github-actions:
